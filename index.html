@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1769e0">
+  <meta name="description" content="RepairBase — быстрый справочник мастера по ремонту техники">
+  <title>RepairBase — справочник мастера</title>
+  <link rel="stylesheet" href="css/style.css?v=9fe64a303c53">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="js/knowledge.js?v=9fe64a303c53" defer></script>
+  <script src="js/article.js?v=9fe64a303c53" defer></script>
+  <script src="js/app.js?v=9fe64a303c53" defer></script>
+</head>
+<body>
+  <header>
+    <button id="global-back" class="header-back" type="button" aria-label="Назад" hidden>‹</button>
+    <span class="brand-mark" data-icon="tool"></span>
+    <span class="brand-name">RepairBase</span>
+    <span class="header-spacer"></span>
+    <button id="header-search" class="header-action" type="button" aria-label="Открыть поиск" data-icon="search"></button>
+  </header>
+
+  <main>
+    <section class="page active" id="home">
+      <div class="hero">
+        <svg class="machine" viewBox="0 0 120 130" aria-hidden="true"><g transform="rotate(10 60 65)" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="17" y="12" width="86" height="106" rx="10"/><path d="M17 36h86M26 24h21M26 118v5m68-5v5"/><circle cx="69" cy="24" r="6"/><path d="M84 24h9"/><circle cx="60" cy="76" r="31"/><circle cx="60" cy="76" r="23"/><path d="M38 78q10-8 22 0t22 0M48 68l7-7"/></g></svg>
+        <p class="eyebrow">Инструмент мастера</p>
+        <h1>Найти решение<br>и вернуться к работе</h1>
+        <p id="total">Загрузка базы знаний…</p>
+        <form id="quick" class="search-box">
+          <span data-icon="search"></span>
+          <input type="search" aria-label="Поиск по справочнику" placeholder="Код, модель или симптом" autocomplete="off">
+          <button type="submit" aria-label="Найти" data-icon="arrow"></button>
+        </form>
+      </div>
+
+      <div class="section-heading"><h2>Быстрый доступ</h2><button class="text-action" data-open="knowledge">Все разделы</button></div>
+      <div class="grid" id="shortcuts"></div>
+
+      <section id="continue-reading" hidden>
+        <div class="section-heading"><h2>Продолжить</h2></div>
+        <div id="last-read"></div>
+      </section>
+      <section id="recent-section" hidden>
+        <div class="section-heading"><h2>Недавно открытые</h2><button class="text-action" data-open="favorites">История</button></div>
+        <div id="recent"></div>
+      </section>
+
+      <div class="section-heading"><h2>Инструменты</h2></div>
+      <div class="grid tool-grid">
+        <button data-open="parts"><span class="badge" data-icon="box"></span><span>Запчасти<small>OEM и совместимые детали</small></span></button>
+        <button data-open="master"><span class="badge" data-icon="spark"></span><span>ИИ-мастер<small>Диалог по неисправности</small></span></button>
+      </div>
+    </section>
+
+    <section class="page" id="knowledge">
+      <p class="eyebrow">Каталог материалов</p>
+      <h1>Справочник</h1>
+      <p class="lede">Выберите раздел, затем производителя или тематическую группу. Поиск работает по всей базе.</p>
+      <div id="catalog-crumb" class="catalog-crumb"></div>
+      <div id="knowledge-results" aria-live="polite">Загрузка справочника…</div>
+    </section>
+
+    <section class="page" id="searchPage">
+      <p class="eyebrow">1023 технических материала</p>
+      <h1>Поиск</h1>
+      <form id="search-form" class="search-box search-page-box">
+        <span data-icon="search"></span>
+        <input id="knowledge-search" type="search" aria-label="Поиск по статьям" placeholder="Код ошибки, производитель, симптом…" autocomplete="off">
+        <button type="button" id="clear-search" hidden aria-label="Очистить запрос" data-icon="close"></button>
+      </form>
+      <div id="search-hints" class="search-hints"></div>
+      <div id="search-results" aria-live="polite"></div>
+    </section>
+
+    <section class="page" id="favorites">
+      <p class="eyebrow">Личное на этом устройстве</p>
+      <h1>Избранное</h1>
+      <p class="lede">Сохранённые статьи и недавние запросы доступны без регистрации.</p>
+      <div id="favorite-results"></div>
+      <div class="section-heading"><h2>История поиска</h2><button id="clear-history" class="text-action" type="button">Очистить</button></div>
+      <div id="query-history" class="query-history"></div>
+    </section>
+
+    <section class="page" id="reader">
+      <div class="reader-toolbar">
+        <button id="reader-back" type="button" class="back-button"><span data-icon="back"></span><span id="reader-back-label">Назад</span></button>
+        <button id="favorite-toggle" class="icon-button" type="button" aria-label="Добавить в избранное" aria-pressed="false" data-icon="star"></button>
+      </div>
+      <article id="article-content"></article>
+    </section>
+
+    <section class="page" id="parts">
+      <p class="eyebrow">Инструменты</p><h1>Запчасти</h1>
+      <p class="lede">Поиск OEM-артикулов и совместимых деталей.</p>
+      <button class="all" data-open="searchPage">Искать номер детали <span data-icon="arrow"></span></button>
+    </section>
+
+    <section class="page" id="master">
+      <p class="eyebrow">Инструменты</p><h1>ИИ-мастер</h1>
+      <p class="lede">Диагностика неисправностей в формате диалога.</p>
+      <button class="all" data-open="searchPage">Открыть справочник <span data-icon="arrow"></span></button>
+    </section>
+  </main>
+
+  <nav aria-label="Основная навигация">
+    <button data-page="home" aria-current="page"><span data-icon="home"></span><small>Главная</small></button>
+    <button data-page="knowledge" aria-current="false"><span data-icon="book"></span><small>Справочник</small></button>
+    <button data-page="searchPage" aria-current="false"><span data-icon="search"></span><small>Поиск</small></button>
+    <button data-page="favorites" aria-current="false"><span data-icon="star"></span><small>Избранное</small></button>
+  </nav>
+</body>
+</html>
